@@ -142,18 +142,22 @@ html, body, [class*="css"], .stMarkdown, .stText, button, input, textarea, label
 }}
 
 /* Radio button di dalam sidebar */
-/* 1. Lingkaran luar (terlihat saat SEBELUM dipilih) */
 [data-testid="stSidebar"] [data-baseweb="radio"] > div:first-child {{
-    border-color: #F1E3D3 !important;          /* Ubah warna garis lingkaran sebelum dipilih */
-    background-color: transparent !important; /* Ubah warna isi lingkaran sebelum dipilih */
-}}
-
-/* 2. Lingkaran & titik tengah saat SUDAH dipilih */
-[data-testid="stSidebar"] [data-baseweb="radio"]:has(input:checked) > div:first-child {{
-    border-color: #F4C48E !important;
+    background-color: rgba(241, 227, 211, 0.12) !important;
+    border: 2px solid #F1E3D3 !important;
+    box-sizing: border-box !important;
 }}
 [data-testid="stSidebar"] [data-baseweb="radio"] > div:first-child > div {{
-    background-color: #F4C48E !important;
+    background-color: transparent !important;
+}}
+
+/* Saat opsi dipilih (checked) */
+[data-testid="stSidebar"] [data-baseweb="radio"]:has(input:checked) > div:first-child {{
+    background-color: #D47A3A !important;
+    border: 2px solid #D47A3A !important;
+}}
+[data-testid="stSidebar"] [data-baseweb="radio"]:has(input:checked) > div:first-child > div {{
+    background-color: #FFFFFF !important;
 }}
 
 /* Slider di dalam sidebar */
