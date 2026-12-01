@@ -939,7 +939,7 @@ pada Respiratory Sound Database ICBHI 2017 dengan skema validasi silang 5-fold b
             /* UBAH WARNA BARIS PERTAMA (HEADER) & TEKSNYA DI BAGIAN INI */
             .tabel-cv th {{
                 background-color: {INK} !important;   /* Warna latar baris pertama */
-                color: {INK} !important;         /* Warna teks baris pertama */
+                color: #FFFFFF !important;         /* Warna teks baris pertama */
                 text-align: center !important;
                 font-weight: 700;
                 padding: 0.75rem 0.8rem;
