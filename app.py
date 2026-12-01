@@ -324,6 +324,69 @@ h1, h2, h3, h4 {{
 }}
 
 /* File Uploader & Audio Input */
+/* =========================================================
+   AUDIO INPUT & TOMBOL MIKROFON
+   ========================================================= */
+
+/* Area perekaman */
+[data-testid="stAudioInput"] {{
+    background-color: #FAF4EC !important;
+    border: 1.5px solid #D5C2AC !important;
+    border-radius: 14px !important;
+    padding: 1rem !important;
+}}
+
+/* Label audio input */
+[data-testid="stAudioInput"] label {{
+    color: #1F3B2C !important;
+    font-weight: 700 !important;
+}}
+
+/* Tombol mikrofon */
+[data-testid="stAudioInput"] button {{
+    background-color: #1F3B2C !important;
+    color: #F1E3D3 !important;
+    border: 2px solid #D47A3A !important;
+    border-radius: 50% !important;
+    min-width: 46px !important;
+    min-height: 46px !important;
+    box-shadow: 0 2px 6px rgba(31, 59, 44, 0.18) !important;
+    transition: all 0.2s ease !important;
+}}
+
+/* Ikon mikrofon */
+[data-testid="stAudioInput"] button svg {{
+    color: #F1E3D3 !important;
+    stroke: #F1E3D3 !important;
+    fill: none !important;
+}}
+
+/* Hover tombol mikrofon */
+[data-testid="stAudioInput"] button:hover {{
+    background-color: #D47A3A !important;
+    border-color: #1F3B2C !important;
+}}
+
+/* Ikon ketika hover */
+[data-testid="stAudioInput"] button:hover svg {{
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}}
+
+/* Focus keyboard */
+[data-testid="stAudioInput"] button:focus-visible {{
+    outline: 3px solid #E2B47D !important;
+    outline-offset: 3px !important;
+}}
+
+/* Tombol disabled */
+[data-testid="stAudioInput"] button:disabled {{
+    background-color: #E5D6C3 !important;
+    border-color: #B8A995 !important;
+    color: #526358 !important;
+    opacity: 1 !important;
+}}
+
 [data-testid="stFileUploaderDropzone"] {{
     background-color: {SURFACE};
     border: 1.5px dashed {BORDER};
@@ -522,6 +585,34 @@ h1, h2, h3, h4 {{
     .grid-bunyi {{ grid-template-columns: 1fr; }}
 }}
 </style>
+
+/* Tombol umum */
+.stButton > button {{
+    background-color: #1F3B2C !important;
+    color: #F1E3D3 !important;
+    border: 1px solid #1F3B2C !important;
+    border-radius: 9px !important;
+    font-weight: 700 !important;
+}}
+
+/* Hover tombol umum */
+.stButton > button:hover {{
+    background-color: #D47A3A !important;
+    color: #FFFFFF !important;
+    border-color: #D47A3A !important;
+}}
+
+/* Tombol upload */
+[data-testid="stFileUploaderDropzone"] button {{
+    background-color: #1F3B2C !important;
+    color: #F1E3D3 !important;
+    border: 1px solid #1F3B2C !important;
+}}
+
+[data-testid="stFileUploaderDropzone"] button:hover {{
+    background-color: #D47A3A !important;
+    color: #FFFFFF !important;
+}}
 """
 
 PARU_SVG = f"""
