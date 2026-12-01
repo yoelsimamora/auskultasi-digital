@@ -142,36 +142,36 @@ html, body, [class*="css"], .stMarkdown, .stText, button, input, textarea, label
 }}
 
 /* Radio button di dalam sidebar */
-[data-testid="stSidebar"] [data-baseweb="radio"] > div:first-of-type {
+[data-testid="stSidebar"] [data-baseweb="radio"] > div:first-of-type {{
     background-color: #F1E3D3 !important;
-}
+}}
 
 /* Bagian dalam lingkaran */
-[data-testid="stSidebar"] [data-baseweb="radio"] > div:first-of-type > div {
+[data-testid="stSidebar"] [data-baseweb="radio"] > div:first-of-type > div {{
     background-color: #1F3B2C !important;
-}
+}}
 
-/* Radio button yang BELUM dipilih */
-[data-testid="stSidebar"] [data-baseweb="radio"]:not(:has(input:checked)) > div:first-of-type {
+/* Radio button yang belum dipilih */
+[data-testid="stSidebar"] [data-baseweb="radio"]:not(:has(input:checked)) > div:first-of-type {{
     background-color: transparent !important;
     border: 2px solid #A9B7AD !important;
     box-sizing: border-box !important;
-}
+}}
 
 /* Efek hover */
-[data-testid="stSidebar"] [data-baseweb="radio"]:hover > div:first-of-type {
+[data-testid="stSidebar"] [data-baseweb="radio"]:hover > div:first-of-type {{
     background-color: #F4C48E !important;
-}
+}}
 
 /* Saat opsi dipilih */
-[data-testid="stSidebar"] [data-baseweb="radio"]:has(input:checked) > div:first-of-type {
+[data-testid="stSidebar"] [data-baseweb="radio"]:has(input:checked) > div:first-of-type {{
     background-color: #D47A3A !important;
     border: none !important;
-}
+}}
 
-[data-testid="stSidebar"] [data-baseweb="radio"]:has(input:checked) > div:first-of-type > div {
+[data-testid="stSidebar"] [data-baseweb="radio"]:has(input:checked) > div:first-of-type > div {{
     background-color: #FFFFFF !important;
-}
+}}
 
 /* Slider di dalam sidebar */
 [data-testid="stSidebar"] [data-baseweb="slider"] > div > div {{
