@@ -915,6 +915,52 @@ pada Respiratory Sound Database ICBHI 2017 dengan skema validasi silang 5-fold b
     path_cv = FOLDER_MODEL / "ringkasan_cv.csv"
     if path_cv.exists():
         st.markdown("#### Perbandingan model pada validasi silang")
-        cv = pd.read_csv(path_cv)
-        kol = [c for c in ["task", "model", "ICBHI", "ICBHI_std", "Sp", "Se", "macro_F1"] if c in cv.columns]
-        st.dataframe(cv[kol].round(3), hide_index=True, width="stretch")
+        cv = pd.read_csv(path_cv).rename(columns={"task": "Kelas", "model": "Model"})
+        kol = ["Kelas", "Model", "ICBHI", "ICBHI_std", "Sp", "Se", "macro_F1"]
+        df_cv = cv[[c for c in kol if c in cv.columns]].round(3)
+
+        import inspect
+        if "alignment" in inspect.signature(st.column_config.Column).parameters:
+            kol_angka = {"ICBHI", "ICBHI_std", "Sp", "Se", "macro_F1"}
+            cfg = {
+                c: (
+                    st.column_config.NumberColumn(c, format="%.3f", alignment="center")
+                    if c in kol_angka
+                    else st.column_config.TextColumn(c, alignment="center")
+                )
+                for c in df_cv.columns
+            }
+            st.dataframe(df_cv, hide_index=True, width="stretch", column_config=cfg)
+        else:
+            df_fmt = df_cv.copy()
+            for c in ["ICBHI", "ICBHI_std", "Sp", "Se", "macro_F1"]:
+                if c in df_fmt.columns:
+                    df_fmt[c] = df_fmt[c].map(lambda x: f"{x:.3f}" if pd.notnull(x) else "")
+            html_tabel = df_fmt.to_html(index=False, border=0, classes="tabel-cv")
+            st.markdown(
+                f"""
+                <style>
+                .tabel-cv {{
+                    width: 100%;
+                    border-collapse: collapse;
+                    background-color: {SURFACE};
+                    border: 1px solid {BORDER};
+                    border-radius: 12px;
+                    overflow: hidden;
+                    font-size: 0.93rem;
+                }}
+                .tabel-cv th, .tabel-cv td {{
+                    text-align: center !important;
+                    padding: 0.65rem 0.8rem;
+                    border-bottom: 1px solid {BORDER};
+                    color: {INK};
+                }}
+                .tabel-cv th {{
+                    background-color: {SURFACE_ALT};
+                    font-weight: 700;
+                }}
+                </style>
+                {html_tabel}
+                """,
+                unsafe_allow_html=True,
+            )
