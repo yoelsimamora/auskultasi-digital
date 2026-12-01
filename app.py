@@ -34,70 +34,376 @@ TUGAS = {
     "Normal atau abnormal": "biner",
 }
 
-# Palet: tinta "scrub" + warna tetap per kelas bunyi
-INK = "#0E4D57"
-MUTED = "#5B6B73"
-GRID_MINOR = "#F6D9DE"
-GRID_MAJOR = "#EBB3BD"
+# Palet utama: Deep Forest Green (#1F3B2C) & Warm Parchment Cream (#F1E3D3)
+INK = "#1F3B2C"
+INK_DARK = "#14271D"
+BG_CREAM = "#F1E3D3"
+BG_SIDEBAR = "#E8D7C3"
+SURFACE = "#FAF4EC"
+SURFACE_ALT = "#F5ECE0"
+BORDER = "#D5C2AC"
+MUTED = "#526358"
+
+# Grid kertas grafik klinis hangat
+PAPER_BG = "#FCF8F2"
+GRID_MINOR = "#EDE0D0"
+GRID_MAJOR = "#D8C3AA"
+
+# Warna tetap per kelas bunyi (harmonis dengan #1F3B2C & kontras tinggi)
 WARNA = {
-    "Normal": "#2F7FB8",
-    "Crackle": "#D9822B",
-    "Wheeze": "#2E9E6B",
-    "Both": "#8E5BB5",
-    "Abnormal": "#C2410C",
+    "Normal": "#2A7B6F",
+    "Crackle": "#C86428",
+    "Wheeze": "#2B6CB0",
+    "Both": "#7B4B94",
+    "Abnormal": "#B84A27",
 }
 URUTAN_KELAS = ["Normal", "Crackle", "Wheeze", "Both", "Abnormal"]
+
 DESKRIPSI = {
-    "Normal": "Desis napas vesikuler yang lembut, energi terutama di frekuensi rendah.",
-    "Crackle": "Letupan singkat dan terputus (kurang dari 20 ms), seperti gemeresik. "
-               "Di spektrogram tampak sebagai garis vertikal sesaat.",
-    "Wheeze": "Bunyi bernada kontinu seperti siulan (lebih dari 100 ms). "
-              "Di spektrogram tampak sebagai pita horizontal.",
-    "Both": "Crackle dan wheeze muncul dalam satu siklus napas yang sama.",
+    "Normal": {
+        "ringkas": "Aliran udara vesikuler lembut tanpa suara tambahan.",
+        "detail": "Energi akustik terkonsentrasi pada frekuensi rendah (100–200 Hz) dan meredup halus saat ekspirasi.",
+        "ciri_spektrogram": "Pita energi rendah yang merata tanpa lonjakan tajam.",
+    },
+    "Crackle": {
+        "ringkas": "Letupan singkat dan terputus (kurang dari 20 ms), seperti gemeresik.",
+        "detail": "Muncul akibat pembukaan mendadak saluran napas kecil yang kolaps, umumnya terdengar saat inspirasi.",
+        "ciri_spektrogram": "Garis vertikal tipis sesaat yang membentang ke frekuensi tinggi.",
+    },
+    "Wheeze": {
+        "ringkas": "Bunyi bernada kontinu seperti siulan (lebih dari 100 ms).",
+        "detail": "Dihasilkan oleh penyempitan saluran napas yang menyebabkan osilasi dinding bronkus.",
+        "ciri_spektrogram": "Pita horizontal terang dan berkelanjutan pada frekuensi tertentu.",
+    },
+    "Both": {
+        "ringkas": "Kombinasi crackle dan wheeze dalam satu siklus napas yang sama.",
+        "detail": "Menunjukkan adanya gangguan aliran udara sekaligus keterlibatan saluran napas perifer.",
+        "ciri_spektrogram": "Perpaduan garis vertikal singkat dan pita horizontal kontinu.",
+    },
+}
+
+GELOMBANG_SVG = {
+    "Normal": f'<svg viewBox="0 0 140 36" fill="none"><path d="M4 18 Q20 8, 36 18 T68 18 T100 18 T136 18" stroke="{WARNA["Normal"]}" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    "Crackle": f'<svg viewBox="0 0 140 36" fill="none"><path d="M4 18 H26 L30 5 L34 31 L38 14 L42 18 H74 L78 4 L82 32 L86 15 L90 18 H136" stroke="{WARNA["Crackle"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "Wheeze": f'<svg viewBox="0 0 140 36" fill="none"><path d="M4 18 H24 C29 6, 33 30, 38 18 C43 6, 47 30, 52 18 C57 6, 61 30, 66 18 C71 6, 75 30, 80 18 C85 6, 89 30, 94 18 C99 6, 103 30, 108 18 H136" stroke="{WARNA["Wheeze"]}" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    "Both": f'<svg viewBox="0 0 140 36" fill="none"><path d="M4 18 H18 L22 5 L26 31 L30 18 C36 7, 41 29, 47 18 C53 7, 58 29, 64 18 C70 7, 75 29, 81 18 H94 L98 6 L102 30 L106 18 H136" stroke="{WARNA["Both"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 }
 
 CSS = f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap');
+
 html, body, [class*="css"], .stMarkdown, .stText, button, input, textarea, label {{
     font-family: 'Atkinson Hyperlegible', system-ui, sans-serif !important;
+    color: {INK};
 }}
-.block-container {{ padding-top: 2.2rem; max-width: 1180px; }}
-h1, h2, h3 {{ color: {INK}; letter-spacing: -0.01em; }}
 
-.hero {{ display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end;
-        border-bottom: 2px solid {INK}; padding-bottom: 1.1rem; margin-bottom: 1.4rem; }}
-.hero .judul {{ font-size: 2.6rem; line-height: 1.05; margin: 0; font-weight: 700; color: {INK}; letter-spacing: -0.015em; }}
-.hero p {{ color: {MUTED}; font-size: 1.05rem; max-width: 60ch; margin: .6rem 0 0 0; }}
-.hero svg {{ width: 132px; height: auto; }}
+/* Latar utama & header transparan */
+.stApp {{
+    background-color: {BG_CREAM};
+}}
+[data-testid="stHeader"] {{
+    background-color: rgba(241, 227, 211, 0.85);
+    backdrop-filter: blur(8px);
+}}
+.block-container {{
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1180px;
+}}
 
-.stMarkdown p.lead, p.lead {{ font-size: 1.3rem !important; color: {INK}; max-width: 62ch; line-height: 1.45; margin: .2rem 0 .8rem 0; }}
-.komposisi {{ display: flex; height: 18px; border-radius: 9px; overflow: hidden; margin: .4rem 0 .5rem 0; }}
-.komposisi span {{ display: block; height: 100%; }}
-.legenda {{ display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; color: {INK}; font-size: .95rem; }}
-.legenda i {{ display: inline-block; width: 11px; height: 11px; border-radius: 3px;
-              margin-right: .45rem; vertical-align: -1px; }}
-.kelas {{ border-left: 5px solid; padding: .2rem 0 .2rem 1rem; margin-bottom: 1.1rem; }}
-.kelas b {{ font-size: 1.1rem; }}
-.kelas p {{ margin: .2rem 0 0 0; color: #23414A; max-width: 64ch; }}
-.catatan {{ color: {MUTED}; font-size: .9rem; max-width: 70ch; }}
-@media (max-width: 640px) {{
-  .hero {{ grid-template-columns: 1fr; }}
-  .hero svg {{ display: none; }}
-  .hero .judul {{ font-size: 2rem; }}
+/* Sidebar */
+[data-testid="stSidebar"] {{
+    background-color: {BG_SIDEBAR};
+    border-right: 1px solid {BORDER};
+}}
+[data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 {{
+    color: {INK};
+}}
+
+h1, h2, h3, h4 {{
+    color: {INK} !important;
+    letter-spacing: -0.015em;
+}}
+
+/* Hero Header */
+.hero {{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    background: linear-gradient(135deg, {SURFACE} 0%, {SURFACE_ALT} 100%);
+    border: 1px solid {BORDER};
+    border-left: 6px solid {INK};
+    border-radius: 16px;
+    padding: 1.5rem 1.8rem;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 4px 18px rgba(31, 59, 44, 0.05);
+}}
+.hero-badge {{
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: {INK};
+    background-color: {BG_CREAM};
+    border: 1px solid {BORDER};
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.55rem;
+}}
+.hero .judul {{
+    font-size: 2.35rem;
+    line-height: 1.08;
+    margin: 0;
+    font-weight: 700;
+    color: {INK};
+}}
+.hero p {{
+    color: {MUTED};
+    font-size: 1.02rem;
+    max-width: 62ch;
+    margin: 0.55rem 0 0 0;
+    line-height: 1.5;
+}}
+.hero svg {{
+    width: 138px;
+    height: auto;
+}}
+
+/* Tab Navigasi */
+[data-baseweb="tab-list"] {{
+    gap: 0.5rem;
+    border-bottom: 1px solid {BORDER};
+    padding-bottom: 0.2rem;
+}}
+[data-baseweb="tab"] {{
+    background-color: transparent !important;
+    border-radius: 10px 10px 0 0 !important;
+    padding: 0.55rem 1.1rem !important;
+    color: {MUTED} !important;
+    font-weight: 700 !important;
+}}
+[data-baseweb="tab"][aria-selected="true"] {{
+    background-color: {SURFACE} !important;
+    color: {INK} !important;
+    border: 1px solid {BORDER} !important;
+    border-bottom: 2px solid {INK} !important;
+}}
+
+/* File Uploader & Audio Input */
+[data-testid="stFileUploaderDropzone"] {{
+    background-color: {SURFACE};
+    border: 1.5px dashed {BORDER};
+    border-radius: 14px;
+    padding: 1rem;
+}}
+[data-testid="stFileUploaderDropzone"]:hover {{
+    border-color: {INK};
+    background-color: #FCF8F2;
+}}
+
+/* Kartu Umum & Hasil Klinis */
+.card {{
+    background-color: {SURFACE};
+    border: 1px solid {BORDER};
+    border-radius: 14px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 2px 10px rgba(31, 59, 44, 0.04);
+}}
+.status-pill {{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+}}
+.status-normal {{
+    background-color: rgba(42, 123, 111, 0.14);
+    color: #1E5B52;
+    border: 1px solid rgba(42, 123, 111, 0.35);
+}}
+.status-abnormal {{
+    background-color: rgba(200, 100, 40, 0.14);
+    color: #9A4414;
+    border: 1px solid rgba(200, 100, 40, 0.35);
+}}
+.stMarkdown p.lead, p.lead {{
+    font-size: 1.32rem !important;
+    font-weight: 700;
+    color: {INK};
+    max-width: 65ch;
+    line-height: 1.38;
+    margin: 0.15rem 0 0.75rem 0;
+}}
+
+/* Komposisi Siklus */
+.komposisi {{
+    display: flex;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    background-color: {BG_CREAM};
+    border: 1px solid {BORDER};
+    margin: 0.5rem 0 0.7rem 0;
+}}
+.komposisi span {{
+    display: block;
+    height: 100%;
+    transition: width 0.3s ease;
+}}
+.legenda {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.2rem;
+    color: {INK};
+    font-size: 0.93rem;
+}}
+.legenda-item {{
+    display: inline-flex;
+    align-items: center;
+    background-color: {BG_CREAM};
+    border: 1px solid {BORDER};
+    border-radius: 8px;
+    padding: 0.22rem 0.65rem;
+}}
+.legenda i {{
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 0.45rem;
+}}
+
+/* Grid Kartu Edukasi Bunyi */
+.grid-bunyi {{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 0.6rem;
+}}
+.kelas-card {{
+    background-color: {SURFACE};
+    border: 1px solid {BORDER};
+    border-top: 5px solid;
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 2px 10px rgba(31, 59, 44, 0.04);
+}}
+.kelas-head {{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.55rem;
+}}
+.kelas-title {{
+    font-size: 1.18rem;
+    font-weight: 700;
+}}
+.kelas-ringkas {{
+    font-weight: 700;
+    color: {INK};
+    margin: 0 0 0.35rem 0;
+    font-size: 0.98rem;
+}}
+.kelas-detail {{
+    color: {MUTED};
+    font-size: 0.92rem;
+    margin: 0 0 0.65rem 0;
+    line-height: 1.45;
+}}
+.kelas-spek {{
+    font-size: 0.85rem;
+    background-color: {BG_CREAM};
+    border: 1px solid {BORDER};
+    border-radius: 8px;
+    padding: 0.45rem 0.65rem;
+    color: {INK};
+}}
+
+/* Kartu Metrik Model */
+.metric-box {{
+    background-color: {SURFACE};
+    border: 1px solid {BORDER};
+    border-radius: 14px;
+    padding: 1.1rem 1.25rem;
+    box-shadow: 0 2px 8px rgba(31, 59, 44, 0.04);
+}}
+.metric-label {{
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: {MUTED};
+}}
+.metric-val {{
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 2rem;
+    font-weight: 600;
+    color: {INK};
+    margin: 0.2rem 0;
+}}
+.metric-sub {{
+    font-size: 0.86rem;
+    color: {MUTED};
+}}
+
+/* Catatan & Disclaimer */
+.catatan {{
+    color: {MUTED};
+    font-size: 0.89rem;
+    line-height: 1.48;
+}}
+.disclaimer-box {{
+    background-color: {SURFACE};
+    border: 1px solid {BORDER};
+    border-left: 4px solid {INK};
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    font-size: 0.86rem;
+    color: {MUTED};
+    line-height: 1.45;
+    margin-top: 0.8rem;
+}}
+
+/* Tombol Download */
+.stDownloadButton > button {{
+    background-color: {INK} !important;
+    color: {BG_CREAM} !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.5rem 1.1rem !important;
+    font-weight: 700 !important;
+}}
+.stDownloadButton > button:hover {{
+    background-color: {INK_DARK} !important;
+}}
+
+@media (max-width: 768px) {{
+    .hero {{ grid-template-columns: 1fr; }}
+    .hero svg {{ display: none; }}
+    .hero .judul {{ font-size: 1.85rem; }}
+    .grid-bunyi {{ grid-template-columns: 1fr; }}
 }}
 </style>
 """
 
-# Ilustrasi garis sederhana: sepasang paru-paru dengan trakea (dibuat sendiri)
+# Ilustrasi garis klinis: sepasang paru-paru dengan gelombang crackle & wheeze
 PARU_SVG = f"""
-<svg viewBox="0 0 120 100" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round"
+<svg viewBox="0 0 130 105" fill="none" stroke="{INK}" stroke-width="2.8" stroke-linecap="round"
      stroke-linejoin="round" aria-hidden="true">
-  <path d="M60 6 V40 M60 40 C54 46 50 48 46 50 M60 40 C66 46 70 48 74 50"/>
-  <path d="M46 26 C30 20 12 40 10 66 C9 82 18 92 32 90 C42 88 48 80 48 68 V50"/>
-  <path d="M74 26 C90 20 108 40 110 66 C111 82 102 92 88 90 C78 88 72 80 72 68 V50"/>
-  <path d="M22 70 h6 l3 -8 l4 14 l3 -6 h6" stroke="{WARNA['Crackle']}" stroke-width="2.4"/>
-  <path d="M80 66 c4 -6 8 6 12 0 s8 6 12 0" stroke="{WARNA['Wheeze']}" stroke-width="2.4"/>
+  <circle cx="65" cy="52" r="48" fill="{BG_CREAM}" stroke="{BORDER}" stroke-width="1.5"/>
+  <path d="M65 12 V42 M65 42 C59 48 55 50 51 52 M65 42 C71 48 75 50 79 52"/>
+  <path d="M51 30 C35 24 19 42 17 66 C16 80 24 89 37 87 C46 85 52 78 52 67 V52" fill="{SURFACE}"/>
+  <path d="M79 30 C95 24 111 42 113 66 C114 80 106 89 93 87 C84 85 78 78 78 67 V52" fill="{SURFACE}"/>
+  <path d="M26 68 h5 l3 -8 l4 14 l3 -6 h5" stroke="{WARNA['Crackle']}" stroke-width="2.3"/>
+  <path d="M84 65 c4 -5 7 5 11 0 s7 5 11 0" stroke="{WARNA['Wheeze']}" stroke-width="2.3"/>
 </svg>
 """
 
@@ -132,7 +438,7 @@ def simpan_sementara(berkas, akhiran):
 
 
 def strip_ritme(audio_bytes, hasil):
-    """Gelombang suara di atas grid kertas EKG, dengan pita prediksi per siklus di bawahnya."""
+    """Gelombang suara di atas kertas grafik klinis hangat, dengan pita prediksi per siklus."""
     x, sr = sf.read(io.BytesIO(audio_bytes), dtype="float32", always_2d=True)
     x = x.mean(axis=1)
     x = x - x.mean()
@@ -142,38 +448,59 @@ def strip_ritme(audio_bytes, hasil):
     t = np.arange(len(x))[::langkah] / sr
 
     fig, (ax, ax_p) = plt.subplots(
-        2, 1, figsize=(12, 3.6), sharex=True, gridspec_kw={"height_ratios": [4, 1], "hspace": 0.06}
+        2, 1, figsize=(12, 3.7), sharex=True, gridspec_kw={"height_ratios": [4, 1.05], "hspace": 0.08}
     )
     fig.patch.set_alpha(0)
-    ax.set_facecolor("white")
+    ax.set_facecolor(PAPER_BG)
+
     for v in np.arange(0, durasi + 0.2, 0.2):
-        ax.axvline(v, color=GRID_MAJOR if abs(v - round(v)) < 1e-6 else GRID_MINOR, lw=0.9 if abs(v - round(v)) < 1e-6 else 0.5, zorder=0)
+        is_major = abs(v - round(v)) < 1e-6
+        ax.axvline(
+            v,
+            color=GRID_MAJOR if is_major else GRID_MINOR,
+            lw=0.9 if is_major else 0.5,
+            zorder=0,
+        )
     for h in np.arange(-1, 1.01, 0.25):
-        ax.axhline(h, color=GRID_MAJOR if h in (-1, 0, 1) else GRID_MINOR, lw=0.5, zorder=0)
+        ax.axhline(
+            h,
+            color=GRID_MAJOR if h in (-1, 0, 1) else GRID_MINOR,
+            lw=0.6 if h == 0 else 0.5,
+            zorder=0,
+        )
+
     for r in hasil.itertuples():
         if r.prediksi != "Normal":
-            ax.axvspan(r.start, r.end, color=WARNA.get(r.prediksi, MUTED), alpha=0.10, lw=0, zorder=1)
-    ax.plot(t, x[::langkah], color=INK, lw=0.55, zorder=2)
+            ax.axvspan(r.start, r.end, color=WARNA.get(r.prediksi, MUTED), alpha=0.14, lw=0, zorder=1)
+
+    ax.plot(t, x[::langkah], color=INK, lw=0.6, zorder=2)
     ax.set_ylim(-1.05, 1.05)
     ax.set_yticks([])
-    for s in ax.spines.values():
-        s.set_visible(False)
+    for s in ["top", "right", "left"]:
+        ax.spines[s].set_visible(False)
+    ax.spines["bottom"].set_color(BORDER)
 
     ax_p.set_facecolor("none")
     for r in hasil.itertuples():
         w = r.end - r.start
-        ax_p.barh(0, w, left=r.start, height=0.8, color=WARNA.get(r.prediksi, MUTED), edgecolor="white", lw=1.2)
-        if w > durasi / 28:
-            ax_p.text(r.start + w / 2, 0, r.prediksi, ha="center", va="center", color="white",
-                      fontsize=8, fontweight="bold")
+        ax_p.barh(
+            0, w, left=r.start, height=0.82,
+            color=WARNA.get(r.prediksi, MUTED), edgecolor=PAPER_BG, lw=1.4
+        )
+        if w > durasi / 26:
+            ax_p.text(
+                r.start + w / 2, 0, r.prediksi,
+                ha="center", va="center", color="white",
+                fontsize=8.5, fontweight="bold"
+            )
     ax_p.set_ylim(-0.5, 0.5)
     ax_p.set_yticks([])
     ax_p.set_xlim(0, durasi)
-    ax_p.set_xlabel("Waktu (detik)", color=MUTED)
-    ax_p.tick_params(colors=MUTED)
+    ax_p.set_xlabel("Waktu (detik)", color=INK, fontsize=9.5, fontweight="bold")
+    ax_p.tick_params(colors=MUTED, labelsize=8.5)
     for s in ["top", "right", "left"]:
         ax_p.spines[s].set_visible(False)
-    ax_p.spines["bottom"].set_color(MUTED)
+    ax_p.spines["bottom"].set_color(BORDER)
     return fig
 
 
@@ -181,19 +508,29 @@ def spektrogram(audio_bytes):
     import librosa
     import librosa.display
     from icbhi_inference import ke_4khz, bandpass, zscore, TARGET_SR, BAND
+
     x, sr = sf.read(io.BytesIO(audio_bytes), dtype="float32", always_2d=True)
     x = x.mean(axis=1)
     x = zscore(bandpass(ke_4khz(x - x.mean(), sr)))
-    S = librosa.power_to_db(librosa.feature.melspectrogram(
-        y=x, sr=TARGET_SR, n_fft=256, win_length=100, hop_length=40, n_mels=40, fmin=BAND[0], fmax=BAND[1]
-    ), ref=np.max)
-    fig, ax = plt.subplots(figsize=(12, 2.6))
+    S = librosa.power_to_db(
+        librosa.feature.melspectrogram(
+            y=x, sr=TARGET_SR, n_fft=256, win_length=100, hop_length=40,
+            n_mels=40, fmin=BAND[0], fmax=BAND[1]
+        ),
+        ref=np.max,
+    )
+    fig, ax = plt.subplots(figsize=(12, 2.7))
     fig.patch.set_alpha(0)
-    librosa.display.specshow(S, sr=TARGET_SR, hop_length=40, x_axis="time", y_axis="mel",
-                             fmin=BAND[0], fmax=BAND[1], ax=ax, cmap="mako" if "mako" in plt.colormaps() else "viridis")
-    ax.set_xlabel("Waktu (detik)", color=MUTED)
-    ax.set_ylabel("Hz", color=MUTED)
-    ax.tick_params(colors=MUTED)
+    librosa.display.specshow(
+        S, sr=TARGET_SR, hop_length=40, x_axis="time", y_axis="mel",
+        fmin=BAND[0], fmax=BAND[1], ax=ax,
+        cmap="mako" if "mako" in plt.colormaps() else "viridis",
+    )
+    ax.set_xlabel("Waktu (detik)", color=INK, fontsize=9.5, fontweight="bold")
+    ax.set_ylabel("Frekuensi (Hz)", color=INK, fontsize=9.5, fontweight="bold")
+    ax.tick_params(colors=MUTED, labelsize=8.5)
+    for spine in ax.spines.values():
+        spine.set_color(BORDER)
     fig.tight_layout()
     return fig
 
@@ -204,7 +541,8 @@ def komposisi_html(jumlah, total):
         for k, v in jumlah.items() if v > 0
     )
     leg = "".join(
-        f'<span><i style="background:{WARNA.get(k, MUTED)}"></i>{k}: {v} siklus ({v / total:.0%})</span>'
+        f'<span class="legenda-item"><i style="background:{WARNA.get(k, MUTED)}"></i>'
+        f'<b>{k}</b>: {v} siklus ({v / total:.0%})</span>'
         for k, v in jumlah.items()
     )
     return f'<div class="komposisi">{bar}</div><div class="legenda">{leg}</div>'
@@ -215,25 +553,33 @@ def komposisi_html(jumlah, total):
 # ---------------------------------------------------------------------------
 st.markdown(CSS, unsafe_allow_html=True)
 st.markdown(
-    f"""<div class="hero"><div>
-    <div class="judul" role="heading" aria-level="1">Auskultasi digital</div>
-    <p>Unggah rekaman stetoskop dan lihat bunyi tambahan yang terdeteksi pada setiap siklus napas.
-    Model dilatih pada Respiratory Sound Database ICBHI 2017.</p>
-    </div>{PARU_SVG}</div>""",
+    f"""<div class="hero">
+<div>
+<span class="hero-badge">ICBHI 2017 · Respiratory Acoustics</span>
+<div class="judul" role="heading" aria-level="1">Auskultasi Digital</div>
+<p>Unggah rekaman stetoskop untuk memetakan bunyi napas tambahan pada setiap siklus respirasi.
+Dilengkapi visualisasi strip ritme, spektrogram Mel, dan probabilitas per segmen.</p>
+</div>
+{PARU_SVG}
+</div>""",
     unsafe_allow_html=True,
 )
 
 with st.sidebar:
-    st.markdown("### Pengaturan")
-    pilihan = st.radio("Yang ingin diketahui", list(TUGAS))
+    st.markdown("### Pengaturan Analisis")
+    pilihan = st.radio("Mode klasifikasi", list(TUGAS))
     slug = TUGAS[pilihan]
+
+    st.markdown("---")
     panjang_jendela = st.slider(
         "Panjang potongan tanpa anotasi (detik)", 1.0, 5.0, 2.5, 0.5,
-        help="Dipakai hanya jika file anotasi siklus (.txt) tidak diunggah.",
+        help="Dipakai otomatis hanya jika file anotasi siklus (.txt) tidak diunggah.",
     )
     st.markdown(
-        '<p class="catatan">Hasil ini untuk keperluan riset dan pembelajaran. '
-        'Bukan pengganti pemeriksaan oleh tenaga kesehatan.</p>',
+        '<div class="disclaimer-box">'
+        '<strong>Catatan Klinis:</strong> Hasil analisis ini ditujukan untuk keperluan riset dan pembelajaran. '
+        'Bukan pengganti pemeriksaan fisik maupun diagnosis oleh tenaga kesehatan.'
+        '</div>',
         unsafe_allow_html=True,
     )
 
@@ -257,23 +603,24 @@ with tab_analisis:
         wav_up = kiri.file_uploader("Rekaman stetoskop (.wav)", type=["wav"])
         txt_up = kanan.file_uploader(
             "Anotasi siklus napas (.txt, opsional)", type=["txt"],
-            help="Format ICBHI: satu siklus per baris, berisi waktu mulai dan selesai dalam detik. "
-                 "Tanpa anotasi, rekaman dipotong dengan panjang tetap.",
+            help="Format ICBHI: satu siklus per baris (waktu mulai & selesai dalam detik). "
+                 "Tanpa anotasi, rekaman dibagi menggunakan jendela tetap.",
         )
-        petunjuk = ("Unggah file .wav untuk memulai. Anda bisa memakai rekaman dari folder audio_and_txt_files "
-                    "di dataset ICBHI beserta file .txt dengan nama yang sama.")
+        petunjuk = (
+            "Unggah berkas rekaman **.wav** untuk memulai analisis. Anda dapat menggunakan sampel dari "
+            "folder `audio_and_txt_files` pada dataset ICBHI 2017 beserta berkas `.txt` pasangannya."
+        )
     else:
         st.markdown(
-            '<p class="catatan">Tekan tombol mikrofon, izinkan akses mikrofon di browser, lalu bernapas '
-            'perlahan dan dalam selama 15 sampai 20 detik. Tekan lagi untuk berhenti. Hasil terbaik didapat '
-            'dengan stetoskop digital yang tersambung ke komputer atau ponsel, di ruangan yang tenang.</p>',
+            '<p class="catatan">Tekan tombol mikrofon, izinkan akses browser, lalu bernapas perlahan dan dalam '
+            'selama 15–20 detik. Hasil terbaik diperoleh menggunakan stetoskop digital di ruangan tenang.</p>',
             unsafe_allow_html=True,
         )
         wav_up = st.audio_input("Rekam suara napas", sample_rate=16000)
-        petunjuk = "Belum ada rekaman. Tekan tombol mikrofon untuk mulai merekam."
+        petunjuk = "Belum ada rekaman. Tekan tombol mikrofon di atas untuk mulai merekam suara napas."
         st.warning(
-            "Model dilatih dengan rekaman stetoskop. Suara dari mikrofon laptop atau ponsel biasa berbeda "
-            "karakternya, sehingga hasil prediksi dari rekaman ini hanya untuk demonstrasi."
+            "Model dilatih pada rekaman stetoskop klinis. Mikrofon laptop atau ponsel memiliki respons frekuensi "
+            "berbeda sehingga hasil perekaman langsung hanya bersifat demonstratif."
         )
 
     if wav_up is None:
@@ -288,88 +635,180 @@ with tab_analisis:
             durasi = sf.info(wav_path).duration
             if txt_path:
                 segmen = [(s, min(e, durasi)) for s, e in baca_anotasi(txt_path) if s < durasi and e > s]
-                sumber = "siklus napas dari file anotasi"
+                sumber = "siklus napas dari file anotasi (.txt)"
             else:
                 segmen = segmen_jendela_tetap(durasi, panjang=panjang_jendela)
-                sumber = (f"potongan tetap {panjang_jendela:g} detik. Unggah anotasi siklus "
-                          f"agar hasil lebih sesuai cara model dilatih")
+                sumber = (
+                    f"potongan jendela tetap {panjang_jendela:g} detik "
+                    f"(unggah file anotasi .txt untuk segmentasi siklus presisi)"
+                )
             if durasi < 3:
                 segmen = []
-                st.error(f"Rekaman terlalu pendek ({durasi:.1f} detik). Rekam minimal beberapa siklus napas, "
-                         f"sekitar 15 detik.")
+                st.error(
+                    f"Rekaman terlalu pendek ({durasi:.1f} detik). "
+                    f"Gunakan rekaman minimal beberapa siklus napas (sekitar 15 detik)."
+                )
             elif not segmen:
-                st.error("Tidak ada siklus yang berada dalam durasi rekaman. Periksa waktu pada file anotasi.")
+                st.error("Tidak ada siklus yang berada dalam rentang durasi rekaman. Periksa kembali file anotasi.")
             else:
-                with st.spinner("Menganalisis rekaman..."):
+                with st.spinner("Menganalisis karakteristik akustik rekaman..."):
                     hasil = model.prediksi_rekaman(wav_path, segmen=segmen)
         except Exception as e:
-            st.error(f"File tidak bisa diproses: {e}. Pastikan file berformat .wav yang valid.")
+            st.error(f"File tidak dapat diproses: {e}. Pastikan berkas berformat .wav yang valid.")
         finally:
             for p in (wav_path, txt_path):
                 if p and os.path.exists(p):
                     os.remove(p)
 
         if hasil is not None:
-            st.audio(audio, format="audio/wav")
             n = len(hasil)
             n_abn = int((hasil.prediksi != "Normal").sum())
-            if n_abn == 0:
-                kalimat = f"Semua {n} siklus napas terdengar normal menurut model."
-            else:
-                kalimat = f"Bunyi tambahan terdeteksi pada {n_abn} dari {n} siklus napas."
-            st.markdown(f'<p class="lead">{kalimat}</p>', unsafe_allow_html=True)
-            urut = [k for k in URUTAN_KELAS if k in model.kelas]
-            st.markdown(komposisi_html(hasil.prediksi.value_counts().reindex(urut, fill_value=0), n), unsafe_allow_html=True)
-            st.caption(f"Durasi rekaman {durasi:.1f} detik. Segmen dianalisis per {sumber}.")
+            n_norm = n - n_abn
 
-            st.markdown("#### Strip ritme")
+            if n_abn == 0:
+                badge_cls = "status-normal"
+                badge_txt = "● Tidak Terdeteksi Bunyi Tambahan"
+                kalimat = f"Seluruh {n} siklus napas terklasifikasi Normal oleh model."
+            else:
+                badge_cls = "status-abnormal"
+                badge_txt = f"▲ Terdeteksi pada {n_abn} dari {n} Siklus"
+                kalimat = f"Bunyi napas tambahan terdeteksi pada {n_abn} dari {n} siklus yang dianalisis."
+
+            urut = [k for k in URUTAN_KELAS if k in model.kelas]
+            hitung_kelas = hasil.prediksi.value_counts().reindex(urut, fill_value=0)
+
+            st.markdown(
+                f"""<div class="card">
+<span class="status-pill {badge_cls}">{badge_txt}</span>
+<p class="lead">{kalimat}</p>
+{komposisi_html(hitung_kelas, n)}
+<p class="catatan" style="margin-top:0.75rem;margin-bottom:0;">
+Durasi rekaman <b>{durasi:.1f} detik</b> · Segmentasi berdasarkan {sumber}.
+</p>
+</div>""",
+                unsafe_allow_html=True,
+            )
+
+            col_aud, col_k1, col_k2, col_k3 = st.columns([2.2, 1, 1, 1])
+            with col_aud:
+                st.audio(audio, format="audio/wav")
+            col_k1.metric("Total Siklus", f"{n}")
+            col_k2.metric("Siklus Normal", f"{n_norm}")
+            col_k3.metric("Siklus Abnormal", f"{n_abn}")
+
+            st.markdown("#### Strip ritme & pemetaan siklus")
             st.pyplot(strip_ritme(audio, hasil), clear_figure=True)
 
-            with st.expander("Lihat spektrogram"):
+            with st.expander("Lihat spektrogram Mel (rentang frekuensi paru)"):
                 st.pyplot(spektrogram(audio), clear_figure=True)
-                st.caption("Crackle tampak sebagai garis vertikal singkat, wheeze sebagai pita horizontal.")
+                st.caption(
+                    "Panduan baca: Crackle tampak sebagai garis vertikal tajam yang singkat (< 20 ms), "
+                    "sedangkan wheeze muncul sebagai pita horizontal kontinu (> 100 ms)."
+                )
 
-            st.markdown("#### Rincian per siklus")
+            st.markdown("#### Rincian prediksi per siklus")
             tampil = hasil.copy()
             tampil.insert(0, "siklus", np.arange(1, n + 1))
             kol_p = [f"p_{k}" for k in URUTAN_KELAS if f"p_{k}" in tampil.columns]
             tampil = tampil[["siklus", "start", "end", "prediksi"] + kol_p]
             st.dataframe(
-                tampil, hide_index=True, width="stretch",
+                tampil,
+                hide_index=True,
+                width="stretch",
                 column_config={
-                    "start": st.column_config.NumberColumn("mulai (dtk)", format="%.2f"),
-                    "end": st.column_config.NumberColumn("selesai (dtk)", format="%.2f"),
-                    **{c: st.column_config.ProgressColumn(f"peluang {c[2:]}", min_value=0, max_value=1, format="%.2f")
-                       for c in kol_p},
+                    "siklus": st.column_config.NumberColumn("Siklus", format="%d"),
+                    "start": st.column_config.NumberColumn("Mulai (dtk)", format="%.2f"),
+                    "end": st.column_config.NumberColumn("Selesai (dtk)", format="%.2f"),
+                    "prediksi": st.column_config.TextColumn("Prediksi"),
+                    **{
+                        c: st.column_config.ProgressColumn(
+                            f"Peluang {c[2:]}", min_value=0, max_value=1, format="%.2f"
+                        )
+                        for c in kol_p
+                    },
                 },
             )
-            st.download_button("Unduh hasil (.csv)", tampil.to_csv(index=False).encode("utf-8"),
-                               file_name=f"hasil_{Path(nama_file).stem}.csv", mime="text/csv")
+            st.download_button(
+                "Unduh hasil analisis (.csv)",
+                tampil.to_csv(index=False).encode("utf-8"),
+                file_name=f"hasil_{Path(nama_file).stem}.csv",
+                mime="text/csv",
+            )
 
 with tab_bunyi:
-    st.markdown("Empat kategori siklus napas yang dipakai dalam dataset ICBHI 2017:")
-    for k, teks in DESKRIPSI.items():
-        st.markdown(f'<div class="kelas" style="border-color:{WARNA[k]}"><b style="color:{WARNA[k]}">{k}</b>'
-                    f'<p>{teks}</p></div>', unsafe_allow_html=True)
     st.markdown(
-        '<p class="catatan">Pada mode "Normal atau abnormal", crackle, wheeze, dan both digabung menjadi satu '
-        'kelas abnormal.</p>', unsafe_allow_html=True)
+        "Empat kategori utama siklus napas dalam dataset **ICBHI 2017** beserta karakteristik visualnya:"
+    )
+    kartu_html = ['<div class="grid-bunyi">']
+    for k, info in DESKRIPSI.items():
+        kartu_html.append(
+            f'<div class="kelas-card" style="border-top-color:{WARNA[k]}">'
+            f'<div class="kelas-head">'
+            f'<span class="kelas-title" style="color:{WARNA[k]}">{k}</span>'
+            f'{GELOMBANG_SVG[k]}'
+            f'</div>'
+            f'<p class="kelas-ringkas">{info["ringkas"]}</p>'
+            f'<p class="kelas-detail">{info["detail"]}</p>'
+            f'<div class="kelas-spek"><b>Pola spektrogram:</b> {info["ciri_spektrogram"]}</div>'
+            f'</div>'
+        )
+    kartu_html.append("</div>")
+    st.markdown("".join(kartu_html), unsafe_allow_html=True)
+
+    st.markdown(
+        '<div class="disclaimer-box">'
+        'Pada mode klasifikasi <b>"Normal atau abnormal"</b>, kategori <i>Crackle</i>, <i>Wheeze</i>, dan '
+        '<i>Both</i> digabungkan menjadi satu kelas <b>Abnormal</b> untuk skrining awal.'
+        '</div>',
+        unsafe_allow_html=True,
+    )
 
 with tab_model:
     b, m = model.bundle, model.bundle["metrik_cv"]
-    st.markdown(f"Model yang dipakai: **{b['nama_model']}**, dilatih pada {b['n_siklus_latih']:,} siklus napas "
-                f"dari {b['n_pasien_latih']} pasien.")
-    c1, c2, c3 = st.columns(3)
-    c1.metric("ICBHI Score", f"{m['ICBHI']:.3f}", help="Rata-rata specificity dan sensitivity.")
-    c2.metric("Specificity", f"{m['Sp']:.3f}", help="Proporsi siklus normal yang dikenali normal.")
-    c3.metric("Sensitivity", f"{m['Se']:.3f}", help="Proporsi siklus abnormal yang ditebak tepat kelasnya.")
     st.markdown(
-        f'<p class="catatan">Metrik dihitung dengan validasi silang 5-fold yang membagi data per pasien, '
-        f'sehingga tidak ada pasien yang sama di data latih dan uji. Sebagai patokan, model yang selalu '
-        f'menebak "Normal" mendapat ICBHI Score 0,50.</p>', unsafe_allow_html=True)
+        f"""<div class="card">
+<span class="hero-badge">Arsitektur & Dataset Latih</span>
+<p class="lead" style="margin-bottom:0.35rem;">{b['nama_model']}</p>
+<p class="catatan" style="margin:0;">
+Dilatih menggunakan <b>{b['n_siklus_latih']:,} siklus napas</b> dari <b>{b['n_pasien_latih']} pasien</b>
+pada Respiratory Sound Database ICBHI 2017 dengan skema validasi silang 5-fold berbasis pasien (<i>patient-wise split</i>).
+</p>
+</div>""",
+        unsafe_allow_html=True,
+    )
+
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        st.markdown(
+            f"""<div class="metric-box">
+<div class="metric-label">ICBHI Score</div>
+<div class="metric-val">{m['ICBHI']:.3f}</div>
+<div class="metric-sub">Rata-rata Specificity & Sensitivity (baseline acak/mayoritas: 0.500)</div>
+</div>""",
+            unsafe_allow_html=True,
+        )
+    with c2:
+        st.markdown(
+            f"""<div class="metric-box">
+<div class="metric-label">Specificity (Sp)</div>
+<div class="metric-val">{m['Sp']:.3f}</div>
+<div class="metric-sub">Proporsi siklus normal yang dikenali tepat sebagai normal</div>
+</div>""",
+            unsafe_allow_html=True,
+        )
+    with c3:
+        st.markdown(
+            f"""<div class="metric-box">
+<div class="metric-label">Sensitivity (Se)</div>
+<div class="metric-val">{m['Se']:.3f}</div>
+<div class="metric-sub">Proporsi siklus abnormal yang terdeteksi sesuai kelasnya</div>
+</div>""",
+            unsafe_allow_html=True,
+        )
+
     path_cv = FOLDER_MODEL / "ringkasan_cv.csv"
     if path_cv.exists():
-        st.markdown("#### Perbandingan model saat validasi silang")
+        st.markdown("#### Perbandingan model pada validasi silang")
         cv = pd.read_csv(path_cv)
         kol = [c for c in ["task", "model", "ICBHI", "ICBHI_std", "Sp", "Se", "macro_F1"] if c in cv.columns]
         st.dataframe(cv[kol].round(3), hide_index=True, width="stretch")
