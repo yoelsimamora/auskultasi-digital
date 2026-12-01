@@ -151,22 +151,27 @@ html, body, [class*="css"], .stMarkdown, .stText, button, input, textarea, label
 }}
 
 /* Slider di dalam sidebar */
-[data-testid="stSidebar"] [data-baseweb="slider"] [role="slider"] {{
-    background-color: {SIDEBAR_ACCENT} !important;
-    border: 2px solid {SIDEBAR_TEXT} !important;
-}}
-[data-testid="stSidebar"] [data-testid="stThumbValue"] {{
-    color: {SIDEBAR_ACCENT} !important;
+[data-testid="stSidebar"] [data-baseweb="slider"] [role="slider"] {
+    background-color: #F4C48E !important;
+    border: 2px solid #1F3B2C !important;
+    box-shadow: 0 0 0 2px #F4C48E !important;
+}
+[data-testid="stSidebar"] [data-testid="stSliderThumbValue"],
+[data-testid="stSidebar"] [data-testid="stThumbValue"] {
+    color: #F4C48E !important;
     font-weight: 700 !important;
-}}
+}
+[data-testid="stSidebar"] [data-testid="stSliderTickBarMin"],
+[data-testid="stSidebar"] [data-testid="stSliderTickBarMax"],
 [data-testid="stSidebar"] [data-testid="stTickBarMin"],
-[data-testid="stSidebar"] [data-testid="stTickBarMax"] {{
-    color: {SIDEBAR_MUTED} !important;
-}}
-[data-testid="stSidebar"] [data-testid="stTooltipIcon"] svg {{
-    fill: {SIDEBAR_MUTED} !important;
-    color: {SIDEBAR_MUTED} !important;
-}}
+[data-testid="stSidebar"] [data-testid="stTickBarMax"] {
+    color: #E5D6C3 !important;
+    opacity: 1 !important;
+}
+[data-testid="stSidebar"] [data-testid="stTooltipIcon"] svg {
+    fill: #E5D6C3 !important;
+    color: #E5D6C3 !important;
+}
 
 /* Tombol collapse (di dalam sidebar saat terbuka) */
 [data-testid="stSidebarCollapseButton"] button,
