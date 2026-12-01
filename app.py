@@ -714,7 +714,7 @@ with tab_analisis:
         )
         petunjuk = (
             "Unggah berkas rekaman **.wav** untuk memulai analisis. Anda dapat menggunakan sampel dari "
-            "folder `audio_and_txt_files` pada dataset ICBHI 2017 beserta berkas `.txt` pasangannya."
+            "folder pada dataset ICBHI 2017 beserta berkas pasangannya."
         )
     else:
         st.markdown(
