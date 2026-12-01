@@ -915,7 +915,7 @@ pada Respiratory Sound Database ICBHI 2017 dengan skema validasi silang 5-fold b
     path_cv = FOLDER_MODEL / "ringkasan_cv.csv"
     if path_cv.exists():
         st.markdown("#### Perbandingan model pada validasi silang")
-        cv = pd.read_csv(path_cv).rename(columns={"task": "Kelas", "model": "Model"})
+        cv = pd.read_csv(path_cv).rename(columns={"task": "Kelas", "model": "Model", "macro_F1": "Macro F1"})
         kol = [c for c in ["Kelas", "Model", "ICBHI", "macro_F1"] if c in cv.columns]
         df_fmt = cv[kol].copy()
 
