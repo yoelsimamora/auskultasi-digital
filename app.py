@@ -584,9 +584,11 @@ h1, h2, h3, h4 {{
     .hero .judul {{ font-size: 1.85rem; }}
     .grid-bunyi {{ grid-template-columns: 1fr; }}
 }}
-</style>
 
-/* Tombol umum */
+/* =========================================================
+   TOMBOL UMUM
+   ========================================================= */
+
 .stButton > button {{
     background-color: #1F3B2C !important;
     color: #F1E3D3 !important;
@@ -602,17 +604,23 @@ h1, h2, h3, h4 {{
     border-color: #D47A3A !important;
 }}
 
-/* Tombol upload */
+/* =========================================================
+   TOMBOL UPLOAD
+   ========================================================= */
+
 [data-testid="stFileUploaderDropzone"] button {{
     background-color: #1F3B2C !important;
     color: #F1E3D3 !important;
     border: 1px solid #1F3B2C !important;
+    border-radius: 9px !important;
 }}
 
 [data-testid="stFileUploaderDropzone"] button:hover {{
     background-color: #D47A3A !important;
     color: #FFFFFF !important;
+    border-color: #D47A3A !important;
 }}
+</style>
 """
 
 PARU_SVG = f"""
