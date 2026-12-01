@@ -26,7 +26,12 @@ import streamlit as st
 
 from icbhi_inference import ModelICBHI, baca_anotasi, segmen_jendela_tetap
 
-st.set_page_config(page_title="Auskultasi Digital", page_icon="🫁", layout="wide")
+st.set_page_config(
+    page_title="Auskultasi Digital",
+    page_icon="🫁",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
 
 FOLDER_MODEL = Path(__file__).parent / "models"
 TUGAS = {
@@ -38,7 +43,10 @@ TUGAS = {
 INK = "#1F3B2C"
 INK_DARK = "#14271D"
 BG_CREAM = "#F1E3D3"
-BG_SIDEBAR = "#E8D7C3"
+SIDEBAR_BG = "#1F3B2C"
+SIDEBAR_TEXT = "#F1E3D3"
+SIDEBAR_MUTED = "#CBBBA7"
+SIDEBAR_ACCENT = "#E2B47D"
 SURFACE = "#FAF4EC"
 SURFACE_ALT = "#F5ECE0"
 BORDER = "#D5C2AC"
@@ -49,7 +57,7 @@ PAPER_BG = "#FCF8F2"
 GRID_MINOR = "#EDE0D0"
 GRID_MAJOR = "#D8C3AA"
 
-# Warna tetap per kelas bunyi (harmonis dengan #1F3B2C & kontras tinggi)
+# Warna tetap per kelas bunyi
 WARNA = {
     "Normal": "#2A7B6F",
     "Crackle": "#C86428",
@@ -112,15 +120,103 @@ html, body, [class*="css"], .stMarkdown, .stText, button, input, textarea, label
     max-width: 1180px;
 }}
 
-/* Sidebar */
+/* =========================================================
+   SIDEBAR GELAP (#1F3B2C) & KONTROL COLLAPSE/UNCOLLAPSE
+   ========================================================= */
 [data-testid="stSidebar"] {{
-    background-color: {BG_SIDEBAR};
-    border-right: 1px solid {BORDER};
+    background-color: {SIDEBAR_BG} !important;
+    border-right: 1px solid rgba(241, 227, 211, 0.16);
 }}
-[data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 {{
-    color: {INK};
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] h4,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {{
+    color: {SIDEBAR_TEXT} !important;
+}}
+[data-testid="stSidebar"] hr {{
+    border-color: rgba(241, 227, 211, 0.2) !important;
 }}
 
+/* Radio button di dalam sidebar */
+[data-testid="stSidebar"] [data-baseweb="radio"] > div:first-child {{
+    border-color: {SIDEBAR_ACCENT} !important;
+    background-color: transparent !important;
+}}
+[data-testid="stSidebar"] [data-baseweb="radio"] > div:first-child > div {{
+    background-color: {SIDEBAR_ACCENT} !important;
+}}
+
+/* Slider di dalam sidebar */
+[data-testid="stSidebar"] [data-baseweb="slider"] [role="slider"] {{
+    background-color: {SIDEBAR_ACCENT} !important;
+    border: 2px solid {SIDEBAR_TEXT} !important;
+}}
+[data-testid="stSidebar"] [data-testid="stThumbValue"] {{
+    color: {SIDEBAR_ACCENT} !important;
+    font-weight: 700 !important;
+}}
+[data-testid="stSidebar"] [data-testid="stTickBarMin"],
+[data-testid="stSidebar"] [data-testid="stTickBarMax"] {{
+    color: {SIDEBAR_MUTED} !important;
+}}
+[data-testid="stSidebar"] [data-testid="stTooltipIcon"] svg {{
+    fill: {SIDEBAR_MUTED} !important;
+    color: {SIDEBAR_MUTED} !important;
+}}
+
+/* Tombol collapse (di dalam sidebar saat terbuka) */
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="stSidebarHeader"] button {{
+    color: {SIDEBAR_TEXT} !important;
+    border-radius: 8px !important;
+}}
+[data-testid="stSidebarCollapseButton"] button:hover,
+[data-testid="stSidebarHeader"] button:hover {{
+    background-color: rgba(241, 227, 211, 0.12) !important;
+}}
+[data-testid="stSidebarCollapseButton"] svg,
+[data-testid="stSidebarHeader"] svg {{
+    fill: {SIDEBAR_TEXT} !important;
+    color: {SIDEBAR_TEXT} !important;
+}}
+
+/* Tombol uncollapse (muncul di area utama saat sidebar tertutup) */
+[data-testid="collapsedControl"],
+[data-testid="stExpandSidebarButton"] {{
+    background-color: {SURFACE} !important;
+    border: 1px solid {BORDER} !important;
+    border-radius: 10px !important;
+    box-shadow: 0 2px 8px rgba(31, 59, 44, 0.12) !important;
+}}
+[data-testid="collapsedControl"] svg,
+[data-testid="stExpandSidebarButton"] svg {{
+    fill: {INK} !important;
+    color: {INK} !important;
+}}
+
+/* Kotak catatan klinis khusus sidebar gelap */
+.sidebar-disclaimer {{
+    background-color: rgba(241, 227, 211, 0.08);
+    border: 1px solid rgba(241, 227, 211, 0.2);
+    border-left: 4px solid {SIDEBAR_ACCENT};
+    border-radius: 10px;
+    padding: 0.8rem 0.95rem;
+    font-size: 0.86rem;
+    color: {SIDEBAR_MUTED};
+    line-height: 1.48;
+    margin-top: 0.9rem;
+}}
+.sidebar-disclaimer strong {{
+    color: {SIDEBAR_TEXT};
+}}
+
+/* =========================================================
+   KONTEN UTAMA
+   ========================================================= */
 h1, h2, h3, h4 {{
     color: {INK} !important;
     letter-spacing: -0.015em;
@@ -354,7 +450,7 @@ h1, h2, h3, h4 {{
     color: {MUTED};
 }}
 
-/* Catatan & Disclaimer */
+/* Catatan & Disclaimer Area Utama */
 .catatan {{
     color: {MUTED};
     font-size: 0.89rem;
@@ -394,7 +490,6 @@ h1, h2, h3, h4 {{
 </style>
 """
 
-# Ilustrasi garis klinis: sepasang paru-paru dengan gelombang crackle & wheeze
 PARU_SVG = f"""
 <svg viewBox="0 0 130 105" fill="none" stroke="{INK}" stroke-width="2.8" stroke-linecap="round"
      stroke-linejoin="round" aria-hidden="true">
@@ -576,7 +671,7 @@ with st.sidebar:
         help="Dipakai otomatis hanya jika file anotasi siklus (.txt) tidak diunggah.",
     )
     st.markdown(
-        '<div class="disclaimer-box">'
+        '<div class="sidebar-disclaimer">'
         '<strong>Catatan Klinis:</strong> Hasil analisis ini ditujukan untuk keperluan riset dan pembelajaran. '
         'Bukan pengganti pemeriksaan fisik maupun diagnosis oleh tenaga kesehatan.'
         '</div>',
