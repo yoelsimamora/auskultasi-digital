@@ -916,46 +916,30 @@ pada Respiratory Sound Database ICBHI 2017 dengan skema validasi silang 5-fold b
     if path_cv.exists():
         st.markdown("#### Perbandingan model pada validasi silang")
         cv = pd.read_csv(path_cv).rename(columns={"task": "Kelas", "model": "Model"})
-        kol = ["Kelas", "Model", "ICBHI", "macro_F1"]
-        df_fmt = cv[[c for c in kol if c in cv.columns]].copy()
+        kol = [c for c in ["Kelas", "Model", "ICBHI", "macro_F1"] if c in cv.columns]
+        df_fmt = cv[kol].copy()
 
         for c in ["ICBHI", "macro_F1"]:
             if c in df_fmt.columns:
                 df_fmt[c] = df_fmt[c].map(lambda x: f"{x:.3f}" if pd.notnull(x) else "")
 
-        html_tabel = df_fmt.to_html(index=False, border=0, classes="tabel-cv")
+        header_html = "".join(f"<th>{c}</th>" for c in df_fmt.columns)
+        rows_html = "".join(
+            "<tr>" + "".join(f"<td>{val}</td>" for val in row) + "</tr>"
+            for row in df_fmt.itertuples(index=False)
+        )
+
         st.markdown(
-            f"""
-            <style>
-            .tabel-cv {{
-                width: 100%;
-                border-collapse: collapse;
-                background-color: {SURFACE};
-                border: 1px solid {BORDER};
-                border-radius: 12px;
-                overflow: hidden;
-                font-size: 0.94rem;
-            }}
-            /* UBAH WARNA BARIS PERTAMA (HEADER) & TEKSNYA DI BAGIAN INI */
-            .tabel-cv th {{
-                background-color: {INK} !important;   /* Warna latar baris pertama */
-                color: #FFFFFF !important;         /* Warna teks baris pertama */
-                text-align: center !important;
-                font-weight: 700;
-                padding: 0.75rem 0.8rem;
-                border-bottom: 1px solid {BORDER};
-            }}
-            .tabel-cv td {{
-                text-align: center !important;
-                padding: 0.65rem 0.8rem;
-                border-bottom: 1px solid {BORDER};
-                color: {INK};
-            }}
-            .tabel-cv tr:last-child td {{
-                border-bottom: none;
-            }}
-            </style>
-            {html_tabel}
-            """,
+            f"<style>"
+            f".tabel-cv {{ width: 100%; border-collapse: separate; border-spacing: 0; "
+            f"background-color: {SURFACE}; border: 1px solid {BORDER}; border-radius: 12px; "
+            f"overflow: hidden; font-size: 0.94rem; }}"
+            f".tabel-cv th {{ background-color: {INK}; color: #FFFFFF !important; text-align: center; "
+            f"font-weight: 700; padding: 0.75rem 0.8rem; border-bottom: 1px solid {BORDER}; }}"
+            f".tabel-cv td {{ text-align: center; padding: 0.65rem 0.8rem; "
+            f"border-bottom: 1px solid {BORDER}; color: {INK}; }}"
+            f".tabel-cv tbody tr:last-child td {{ border-bottom: none; }}"
+            f"</style>"
+            f'<table class="tabel-cv"><thead><tr>{header_html}</tr></thead><tbody>{rows_html}</tbody></table>',
             unsafe_allow_html=True,
         )
