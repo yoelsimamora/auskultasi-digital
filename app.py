@@ -142,21 +142,21 @@ html, body, [class*="css"], .stMarkdown, .stText, button, input, textarea, label
 }}
 
 /* Radio button di dalam sidebar */
-[data-testid="stSidebar"] [data-baseweb="radio"] > div:first-child {{
-    background-color: rgba(241, 227, 211, 0.12) !important;
-    border: 2px solid #F1E3D3 !important;
-    box-sizing: border-box !important;
+[data-testid="stSidebar"] [data-baseweb="radio"] > div:first-of-type {{
+    background-color: #F1E3D3 !important;
 }}
-[data-testid="stSidebar"] [data-baseweb="radio"] > div:first-child > div {{
-    background-color: transparent !important;
+[data-testid="stSidebar"] [data-baseweb="radio"] > div:first-of-type > div {{
+    background-color: #1F3B2C !important;
+}}
+[data-testid="stSidebar"] [data-baseweb="radio"]:hover > div:first-of-type {{
+    background-color: #F4C48E !important;
 }}
 
 /* Saat opsi dipilih (checked) */
-[data-testid="stSidebar"] [data-baseweb="radio"]:has(input:checked) > div:first-child {{
+[data-testid="stSidebar"] [data-baseweb="radio"]:has(input:checked) > div:first-of-type {{
     background-color: #D47A3A !important;
-    border: 2px solid #D47A3A !important;
 }}
-[data-testid="stSidebar"] [data-baseweb="radio"]:has(input:checked) > div:first-child > div {{
+[data-testid="stSidebar"] [data-baseweb="radio"]:has(input:checked) > div:first-of-type > div {{
     background-color: #FFFFFF !important;
 }}
 
